@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rishita ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(145deg,#16091e,#55143e,#a52e65);
+ overflow-x:hidden;
+}
+.container{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+}
+.card{
+ width:100%;
+ max-width:410px;
+ padding:28px 20px;
+ border:1px solid #ffc1dc66;
+ border-radius:28px;
+ background:#ffffff12;
+ backdrop-filter:blur(12px);
+ box-shadow:0 0 35px #ff6eae33;
+}
+h1{color:#ffb5d5}
+p{line-height:1.9;color:#ffe5ef}
+.heart{
+ font-size:85px;
+ animation:beat 1.3s infinite;
+ cursor:pointer;
+}
+@keyframes beat{50%{transform:scale(1.18)}}
+button{
+ border:0;border-radius:30px;
+ padding:13px 22px;margin:8px 4px;
+ background:linear-gradient(90deg,#ff80b5,#ffb5d5);
+ color:#54132f;font-size:15px;
+ font-weight:bold;cursor:pointer;
+}
+.hidden{display:none}
+.letter{
+ background:#fff0f6;color:#702044;
+ border-radius:18px;padding:20px;
+ margin-top:20px;line-height:1.9;
+}
+.letter p{color:#702044}
+.floating{
+ position:fixed;bottom:-30px;
+ animation:float 7s linear infinite;
+ pointer-events:none;z-index:-1;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.glow{text-shadow:0 0 15px #ff9ac9,0 0 30px #ff5fa9}
+.small{font-size:13px;color:#ffd6e7}
+hr{border:0;border-top:1px solid #ffffff40;margin:22px 0}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<div style="font-size:35px">🌹✨🌹</div>
+<h1 class="glow">Hey Rishita! ❤️</h1>
+<p>I made something special for you...<br>
+A little surprise from my heart. 🥺</p>
+
+<div class="heart" onclick="openGift()">💝</div>
+<button onclick="openGift()">Open Your Surprise 💌</button>
+<button onclick="musicToggle()" id="musicBtn">🎵 Play Romantic Music</button>
+
+<div id="gift" class="hidden">
+<hr>
+<h1 class="glow">I LOVE YOU ❤️</h1>
+<h2>R I S H I T A ♡</h2>
+
+<p>তুমি জানো, আমার প্রতিদিনের ছোট ছোট খুশির মধ্যে তোমার একটা আলাদা জায়গা আছে।</p>
+
+<div class="letter">
+<h2>💌 A Letter For You</h2>
+প্রিয় Rishita,<br><br>
+তোমাকে নিয়ে খুব বেশি কিছু বলার নেই,
+শুধু এটুকু বলতে চাই...<br><br>
+তুমি আমার কাছে ভীষণ স্পেশাল।
+তোমার সঙ্গে কথা বললে মনটা ভালো হয়ে যায়।
+তোমার হাসিটা আমার সবচেয়ে প্রিয়।<br><br>
+সবসময় এমনই থেকো।
+আমাদের ছোট ছোট মুহূর্তগুলো
+এভাবেই সুন্দর হয়ে থাকুক।
+<p><b>Lots of love, শুধু তোমার জন্য। ❤️</b></p>
+</div>
+
+<hr>
+<h1>একটা কথা বলব? 🥺</h1>
+<p>তুমি যখন রাগ করো, তখন তোমার হাসিটাকে খুব মিস হয়।</p>
+
+<h1 class="glow">বেশি রাগ করে থেকো না প্লিজ! 🥺❤️</h1>
+
+<p>রাগ হলে বলবে, অভিমান হলে জানাবে।
+আমরা সুন্দর করে সব কথা বলব।</p>
+
+<div style="font-size:65px;margin:20px">🌹❤️🌹</div>
+
+<h1 class="glow">FOREVER & ALWAYS ♾️</h1>
+<h2>I LOVE YOU RISHITA ❤️</h2>
+<p class="small">Made with lots of love, just for you. 💗</p>
+
+<button onclick="showFinal()">One Last Surprise 💝</button>
+
+<div id="final" class="hidden">
+<h1 class="glow">You are Special! 🥹</h1>
+<p>নিজের খেয়াল রেখো, আর সবসময় হাসিখুশি থেকো। ❤️</p>
+<h1>❤️ RISHITA ❤️</h1>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function openGift(){
+ document.getElementById("gift").style.display="block";
+ document.getElementById("gift").scrollIntoView({
+ behavior:"smooth",block:"start"
+ });
+}
+
+function showFinal(){
+ document.getElementById("final").style.display="block";
+ document.getElementById("final").scrollIntoView({
+ behavior:"smooth"
+ });
+}
+
+let audioCtx=null;
+let musicTimer=null;
+let playing=false;
+let noteIndex=0;
+const notes=[523,659,784,659,587,698,784,698,523,659,880,784];
+
+function playNote(){
+ if(!audioCtx||!playing)return;
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ osc.type="sine";
+ osc.frequency.value=notes[noteIndex%notes.length];
+ gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(0.08,audioCtx.currentTime+0.08);
+ gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.55);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start();
+ osc.stop(audioCtx.currentTime+0.6);
+ noteIndex++;
+}
+
+async function musicToggle(){
+ if(!audioCtx){
+ audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audioCtx.state==="suspended")await audioCtx.resume();
+ playing=!playing;
+ const btn=document.getElementById("musicBtn");
+ if(playing){
+ playNote();
+ musicTimer=setInterval(playNote,600);
+ btn.innerText="⏸ Pause Music";
+ }else{
+ clearInterval(musicTimer);
+ btn.innerText="🎵 Play Romantic Music";
+ }
+}
+
+for(let i=0;i<18;i++){
+ let h=document.createElement("div");
+ h.className="floating";
+ h.innerText=["❤️","💕","💗","🌸","✨"][i%5];
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*7+"s";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
